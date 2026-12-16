@@ -25,7 +25,7 @@ Open the link in any browser or phone and start typing your health question. No 
 1. Click the **Open in Colab** button above.
 2. Get a free API key at [console.groq.com/keys](https://console.groq.com/keys).
 3. In Colab, click the 🔑 **Secrets** icon in the left sidebar, add `GROQ_API_KEY`, and turn on *Notebook access*.
-4. Click **Runtime → Run all**. (In section 7, type `quit` to move on.)
+4. Click **Runtime → Run all**.
 
 ### Option 3 – Make your own copy
 1. Click **Fork** at the top of this page to copy the repo to your GitHub account.
