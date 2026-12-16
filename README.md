@@ -4,6 +4,33 @@ A healthcare information chatbot built with a **system prompt + user prompt** de
 
 > ⚠️ MediGuide gives general health information only. It is **not** a substitute for professional medical advice, diagnosis or treatment. In an emergency, call your local emergency number (112 in India/Europe, 911 in the US).
 
+## 🚀 How to use it
+
+### Option 1 – Just chat (no setup)
+👉 **Live app: _coming soon_** <!-- replace with your Streamlit link, e.g. https://mediguide.streamlit.app -->
+
+Open the link in any browser or phone and start typing your health question. No account, install or API key needed.
+
+> If the app says it's asleep, click **"Yes, get this app back up!"** and wait about 30 seconds.
+
+**Example questions to try**
+- "What are the early signs of diabetes?"
+- "I've had a mild headache for 3 days, what could cause it?"
+- "How can I sleep better?"
+- "What does an HbA1c test measure?"
+
+### Option 2 – Run the notebook in Google Colab
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dinesh-dk23/mediguide-healthcare-chatbot/blob/main/Healthcare_Chatbot_Groq.ipynb)
+
+1. Click the **Open in Colab** button above.
+2. Get a free API key at [console.groq.com/keys](https://console.groq.com/keys).
+3. In Colab, click the 🔑 **Secrets** icon in the left sidebar, add `GROQ_API_KEY`, and turn on *Notebook access*.
+4. Click **Runtime → Run all**. (In section 7, type `quit` to move on.)
+
+### Option 3 – Make your own copy
+1. Click **Fork** at the top of this page to copy the repo to your GitHub account.
+2. Deploy your copy for free on Streamlit Community Cloud (steps below), using your own Groq API key.
+
 ## Features
 
 - **System prompt** that defines the bot's role, safety rules and tone
@@ -29,13 +56,6 @@ A healthcare information chatbot built with a **system prompt + user prompt** de
 | `streamlit_app.py` | Streamlit web app version for deployment |
 | `requirements.txt` | Python packages for the Streamlit app |
 
-## Run in Google Colab
-
-1. Open `Healthcare_Chatbot_Groq.ipynb` in [Google Colab](https://colab.research.google.com) (File → Open notebook → GitHub).
-2. Get a free API key at [console.groq.com/keys](https://console.groq.com/keys).
-3. In Colab, click the 🔑 **Secrets** icon, add `GROQ_API_KEY`, and turn on *Notebook access*.
-4. Run the cells top to bottom.
-
 ## Deploy for free on Streamlit Community Cloud
 
 1. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
@@ -54,7 +74,7 @@ mkdir -p .streamlit && echo 'GROQ_API_KEY = "gsk_your_key_here"' > .streamlit/se
 streamlit run streamlit_app.py
 ```
 
-Never commit your API key. `.streamlit/secrets.toml` is already listed in `.gitignore`.
+Never commit your API key or the `.streamlit/secrets.toml` file to GitHub.
 
 ## Tech stack
 
