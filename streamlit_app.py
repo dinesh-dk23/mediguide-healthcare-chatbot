@@ -27,6 +27,11 @@ PREFERRED = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "openai/gpt-oss-2
 _chat = [m for m in AVAILABLE if not any(x in m for x in ("whisper", "guard", "tts", "orpheus"))]
 MODEL = next((m for m in PREFERRED if m in AVAILABLE), _chat[0])
 
+# gpt-oss models "think" before answering, and that thinking uses part of the token budget.
+# Keep the thinking short and allow longer answers, so replies aren't cut off mid-sentence.
+EXTRA_ARGS = {"reasoning_effort": "low"} if MODEL.startswith("openai/gpt-oss") else {}
+MAX_TOKENS = 2048
+
 
 SYSTEM_PROMPT = """You are MediGuide, a friendly and knowledgeable healthcare information assistant.
 
@@ -92,7 +97,8 @@ def classify(message):
             model=CLASSIFIER_MODEL,
             messages=[{"role": "system", "content": CLASSIFIER_PROMPT},
                       {"role": "user", "content": message}],
-            temperature=0, max_tokens=100,
+            temperature=0, max_tokens=400,
+            **({"reasoning_effort": "low"} if CLASSIFIER_MODEL.startswith("openai/gpt-oss") else {}),
             response_format={"type": "json_object"},
         )
         data = json.loads(r.choices[0].message.content)
@@ -138,7 +144,7 @@ def safe_ask(message, history=()):
         return category, OFF_TOPIC_REPLY
     banner = {"emergency": EMERGENCY_BANNER, "mental_health_crisis": CRISIS_BANNER}.get(category, "")
     r = client.chat.completions.create(model=MODEL, messages=_build_messages(message, history, category),
-                                       temperature=0.3, max_tokens=800)
+                                       temperature=0.3, max_tokens=MAX_TOKENS, **EXTRA_ARGS)
     return category, banner + r.choices[0].message.content
 
 def safe_stream(message, history=()):
@@ -151,9 +157,11 @@ def safe_stream(message, history=()):
     if partial:
         yield partial
     stream = client.chat.completions.create(model=MODEL, messages=_build_messages(message, history, category),
-                                            temperature=0.3, max_tokens=800, stream=True)
+                                            temperature=0.3, max_tokens=MAX_TOKENS, stream=True, **EXTRA_ARGS)
     for chunk in stream:
         partial += chunk.choices[0].delta.content or ""
+        if chunk.choices[0].finish_reason == "length":
+            partial += "\n\n_(This answer was cut short. Type **continue** to get the rest.)_"
         yield partial
 
 
